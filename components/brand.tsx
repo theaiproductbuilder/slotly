@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { CalendarDays } from "lucide-react";
 
-export function Brand() {
-  return <Link href="/" className="brand" aria-label="Slotly home"><span className="brand-mark"><CalendarDays size={20} strokeWidth={2.3} /></span>slotly<span style={{ color: "var(--primary)" }}>.</span></Link>;
+export function Brand({ href = "/" }: { href?: string }) {
+  return <Link href={href} className="brand" aria-label="Slotly home"><span className="brand-mark" aria-hidden="true"><i /><i /><i /></span><span>slotly<span className="brand-dot">.</span></span></Link>;
 }

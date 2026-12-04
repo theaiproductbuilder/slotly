@@ -1,0 +1,81 @@
+.frame { width: min(1120px,calc(100% - 72px)); padding: 7px; border: 1px solid #ffffff7a; background: #ffffff48; border-radius: 21px; box-shadow: 0 3px 6px #11376b0d, 0 24px 45px #14376b24, 0 50px 100px #0a2b6333; }
+.application { --slot-height: 57px; display: grid; grid-template-columns: 170px minmax(0,1fr); background: #fff; color: #283146; border-radius: 14px; overflow: hidden; font-family: var(--font-body),Arial,sans-serif; }
+.sidebar { display: flex; flex-direction: column; background: #f8f9fc; padding: 26px 14px 17px; border-right: 1px solid #edf0f6; }
+.brand { display: flex; align-items: center; gap: 7px; font-size: 22px; font-weight: 700; letter-spacing: -.065em; padding-left: 8px; }
+.brand > span { display: flex; gap: 2px; align-items: center; width: 20px; }
+.brand i { width: 4px; height: 17px; background: #4561d4; border-radius: 2px; }
+.brand i:nth-child(2) { transform: translateY(-3px); }
+.brand i:nth-child(3) { transform: translateY(3px); }
+.navigation { display: grid; gap: 7px; margin-top: 35px; font-size: 10px; color: #8790a3; }
+.navigation > span { display: flex; align-items: center; gap: 9px; padding: 10px; border-radius: 6px; }
+.navigation > .active { color: #4561d4; background: #e9eefc; font-weight: 550; }
+.business { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 30px; }
+.business > span { width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; background: #e9edf7; color: #5f71a6; font-size: 13px; font-weight: 550; flex-shrink: 0; }
+.business > div { font-size: 8px; color: #616c82; }
+.business small { display: block; font-size: 7px; color: #9da4b1; margin-top: 3px; }
+.workspace { min-width: 0; }
+.toolbar { display: flex; align-items: center; gap: 12px; padding: 24px 24px 14px; }
+.toolbar h2 { font-size: 20px; font-weight: 550; letter-spacing: -.04em; margin: 0 auto 0 0; }
+.view { display: flex; align-items: center; gap: 12px; min-height: 28px; padding: 4px 9px; border: 1px solid #e8ecf4; border-radius: 5px; font-size: 9px; color: #7b8598; }
+.add { min-height: 29px; padding: 7px 10px; border-radius: 5px; font-size: 9px; background: #4561d4; color: #fff; }
+.datebar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px 24px 22px; }
+.datebar > strong { font-size: 12px; font-weight: 500; }
+.datebar > div { display: flex; align-items: center; gap: 15px; color: #8a93a4; }
+.datebar > div span { font-size: 9px; border: 1px solid #e8ecf4; border-radius: 5px; padding: 5px 10px; margin-right: 3px; }
+.calendar { display: grid; grid-template-columns: 48px minmax(0,1fr); }
+.corner { border-bottom: 1px solid #edf0f6; }
+.dayHeaders { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); border-bottom: 1px solid #edf0f6; }
+.dayHeaders > div { display: grid; justify-items: center; align-content: center; gap: 7px; padding-bottom: 14px; }
+.dayHeaders > div > span { font-size: 9px; color: #a2a9b8; }
+.dayHeaders strong { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.dayHeaders .today { background: #edf1fd; color: #4561d4; }
+.hours { display: grid; grid-template-rows: repeat(6,var(--slot-height)); text-align: center; }
+.hours > span { align-self: center; font-size: 8px; line-height: 12px; color: #a2aabb; font-variant-numeric: tabular-nums; }
+.dayColumns { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); }
+.dayColumn { position: relative; min-width: 0; border-left: 1px solid #edf0f6; }
+.gridRow { display: block; height: var(--slot-height); border-bottom: 1px solid #edf0f6; }
+.gridRow:nth-child(even) { background: #fcfcfe; }
+.session { position: absolute; top: calc(var(--start) * var(--slot-height) + 4px); height: calc(var(--duration) * var(--slot-height) - 9px); left: 5px; right: 5px; border-radius: 4px; padding: 8px 7px; border-left: 2px solid #91a7ee; color: #657aaf; background: #edf2fd; overflow: hidden; box-shadow: none; }
+.session strong { display: block; font-size: 9px; line-height: 11px; font-weight: 550; white-space: nowrap; }
+.session > span { display: block; margin-top: 4px; font-size: 7px; line-height: 8px; opacity: .8; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.violet { background: #f0edfc; color: #8978ac; border-left-color: #bcade7; }
+.selected { background: #4561d4; color: #fff; border-left-color: #3549af; box-shadow: none; }
+@media (max-width:1000px) {
+ .frame { width: calc(100% - 56px); }
+ .application { grid-template-columns: 140px minmax(0,1fr); --slot-height: 57px; }
+ .sidebar { padding-inline: 9px; }
+ .toolbar, .datebar { padding-inline: 18px; }
+ .session { padding-inline: 5px; left: 4px; right: 4px; }
+ .session strong { font-size: 8px; }
+ .session > span { font-size: 6px; }
+}
+@media (max-width:700px) {
+ .frame { width: calc(100% - 32px); padding: 5px; border-radius: 17px; }
+ .application { display: block; border-radius: 11px; --slot-height: 53px; }
+ .sidebar { display: none; }
+ .toolbar { padding: 20px 15px 10px; gap: 7px; }
+ .toolbar h2 { font-size: 19px; }
+ .view { font-size: 8px; min-height: 25px; padding-inline: 6px; gap: 6px; }
+ .add { font-size: 8px; min-height: 25px; padding: 6px; }
+ .datebar { padding: 10px 15px 17px; gap: 10px; }
+ .datebar > strong { font-size: 10px; }
+ .datebar > div { gap: 8px; }
+ .datebar > div span { font-size: 8px; padding: 4px 6px; margin: 0; }
+ .datebar svg { width: 11px; }
+ .calendar { grid-template-columns: 33px minmax(0,1fr); }
+ .dayHeaders, .dayColumns { grid-template-columns: repeat(3,minmax(0,1fr)); }
+ .dayHeaders > .desktopDay, .dayColumns > .desktopDay { display: none; }
+ .dayHeaders > div { gap: 5px; padding-bottom: 10px; }
+ .dayHeaders > div > span { font-size: 8px; }
+ .dayHeaders strong { width: 23px; height: 23px; font-size: 11px; }
+ .hours > span { font-size: 7px; }
+ .session { padding: 7px 4px; left: 3px; right: 3px; }
+ .session strong { font-size: 7px; line-height: 10px; }
+ .session > span { font-size: 6px; line-height: 8px; }
+}
+
+
+.frame { transform: perspective(1600px) rotateX(calc(var(--tilt-y,0deg) + var(--entry-tilt,0deg))) rotateY(var(--tilt-x,0deg)) scale(var(--demo-scale,1)); transform-origin: center; }
+@media(prefers-reduced-motion:reduce){.frame{transform:none}}
+
+@media (hover:hover) { .session:hover { background: #e2eafd; } .violet:hover { background: #e8e1f8; } .selected:hover { background: #3d56c5; } }

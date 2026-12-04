@@ -1,0 +1,15 @@
+"use client";
+
+import { useState } from "react";
+import { ArrowUpRight, Check, Clock3, Scissors } from "lucide-react";
+
+const c = (...names: string[]) => names.filter(Boolean).map(name => "v2-" + name).join(" ");
+const services = [{ name: "Signature haircut", duration: "45 min", price: "₦8,000" }, { name: "Cut & beard trim", duration: "60 min", price: "₦12,000" }];
+const days = [{ day: "Mon", date: "16" }, { day: "Tue", date: "17" }, { day: "Wed", date: "18" }, { day: "Thu", date: "19" }, { day: "Fri", date: "20" }];
+
+export function BluePreview() {
+  const [service, setService] = useState(0);
+  const [day, setDay] = useState(2);
+  const [time, setTime] = useState("11:00");
+  return <div className={c("booking-stage")}><div className={c("preview-caption")}><span className={c("live-dot")} />Your link. Their next appointment.</div><div className={c("demo-booking")}><div className={c("demo-url")}><span className={c("window-dots")} aria-hidden="true"><i /><i /><i /></span><span>slotly.org/book/studio-nine</span><ArrowUpRight size={14} /></div><div className={c("demo-body")}><div className={c("demo-business")}><span className={c("studio-icon")}><Scissors size={24} strokeWidth={1.6} /></span><div><h2>Studio Nine</h2><p>A little time. A fresh start.</p></div><span className={c("demo-badge")}>Preview</span></div><div className={c("demo-label")}><span>Choose your service</span><span>Duration / price</span></div><div className={c("demo-services")}>{services.map((item, index) => <button type="button" key={item.name} aria-pressed={service === index} className={c("demo-service", service === index ? "is-selected" : "")} onClick={() => setService(index)}><span className={c("demo-radio")}>{service === index && <span />}</span><strong>{item.name}</strong><span>{item.duration}<b>{item.price}</b></span></button>)}</div><div className={c("demo-label")}><span>Find your moment</span><span>Sample week</span></div><div className={c("demo-days")}>{days.map((item, index) => <button type="button" key={item.date} aria-pressed={day === index} className={day === index ? c("is-selected") : ""} onClick={() => setDay(index)}><span>{item.day}</span><strong>{item.date}</strong><span className={c("day-dot", day === index ? "" : "available")} /></button>)}</div><div className={c("demo-times")}>{["09:00", "10:00", "11:00", "14:00"].map(item => <button key={item} type="button" aria-pressed={time === item} className={time === item ? c("is-selected") : ""} onClick={() => setTime(item)}>{item}{time === item && <Check size={13} />}</button>)}</div><div className={c("demo-selection")} role="status"><Clock3 size={15} /><span>{days[day].day} {days[day].date} at {time} <span className={c("muted")}>· {services[service].duration}</span></span><Check size={16} /></div></div></div><div className={c("slot-note")}><span className={c("note-icon")}><Check size={18} /></span><div><strong>One less message to send.</strong><span>One more slot filled.</span></div></div><p className={c("preview-hint")}>Try it: choose a service, day, or time above.</p></div>;
+}
